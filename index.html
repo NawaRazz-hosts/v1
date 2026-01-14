@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome | My Dynamic Website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Meta for SEO -->
+    <meta name="description" content="Welcome to my dynamic website powered by Cloudflare.">
+    <meta name="author" content="Your Name">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --light: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 2.2rem;
+        }
+
+        p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .time {
+            margin: 20px 0;
+            font-size: 1.1rem;
+            color: #93c5fd;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 26px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="greeting">Welcome</h1>
+    <p>
+        This is a dynamic website powered by modern web technology and global edge delivery.
+    </p>
+
+    <div class="time" id="time"></div>
+
+    <a href="#" class="btn" onclick="alert('More features coming soon 🚀')">
+        Get Started
+    </a>
+
+    <footer>
+        © <span id="year"></span> My Dynamic Website
+    </footer>
+</div>
+
+<script>
+    function updateGreeting() {
+        const hour = new Date().getHours();
+        let message = "Welcome";
+
+        if (hour < 12) message = "Good Morning ☀️";
+        else if (hour < 18) message = "Good Afternoon 🌤️";
+        else message = "Good Evening 🌙";
+
+        document.getElementById("greeting").textContent = message;
+    }
+
+    function updateTime() {
+        const now = new Date();
+        document.getElementById("time").textContent =
+            now.toLocaleString();
+    }
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    updateGreeting();
+    updateTime();
+    setInterval(updateTime, 1000);
+</script>
+
+</body>
+</html>
